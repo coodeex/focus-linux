@@ -17,11 +17,11 @@ Work with a quiet, always-on-top clock. When the session ends, Focus2 fills the 
 ## The rhythm
 
 1. **Focus.** A small, movable dial counts down without taking over your desktop.
-2. **Pause.** When time is up, a full-screen break appears. Focus2 pauses any playing MPRIS media players and shows your break countdown.
+2. **Pause.** When time is up, a full-screen break appears. Focus2 shows your break countdown and handles music according to your last break music choice.
 3. **Pet the cat.** Click the cat or **Pet** to settle it, silence its reminders, and mute the default audio output. **Unpet** restores audio if Focus2 muted it.
 4. **Continue when you choose.** **Done** starts the next focus session. If you leave within the first minute, Focus2 offers a shorter one-time focus period. You can also adjust the remaining break time by clicking its countdown.
 
-Breaks can also play a local relax track automatically. Click the small **♫** button between the stats and the cat to switch it on or off. Right-click it to set the relax track's volume with a slider; that setting affects only this track and is remembered. The track briefly restarts after a volume change. Petting the cat, including the automatic pet at 17:00, stops the relax track; unpetting resumes it if enabled. The track also stops before your earlier music resumes.
+Breaks can play a local relax track or keep your existing music playing. The **♫** button selects the relax track; **▶** appears beside it when a media player was active before the break and resumes that player. Click the selected button again for silence. Focus2 remembers your choice for later breaks: when **▶** is selected, it leaves playing music on at the next break. Right-click either button to set the shared break music volume; the original player's previous volume is restored when the break ends. The relax track briefly restarts after a volume change. Petting the cat, including the automatic pet at 17:00, silences break audio; unpetting resumes the selected source.
 
 <div align="center">
   <img src="docs/images/focus-timer.png" alt="Focus2 compact circular focus timer" width="300">
@@ -68,7 +68,7 @@ To add personal break music, place an MP3 beside `focus2` with a name beginning 
 | Focus dial | Click to open quick settings, set the minutes left, resize the clock, apply your focus window layout, or start a break immediately. |
 | Break countdown | Click to set a different remaining break length. |
 | Cat or **Pet** button | Pet or unpet the cat. |
-| Break music button | Left-click to toggle the relax track; right-click to set its volume. |
+| Break music buttons | Select relax music or the player that was active before the break; right-click either button to set their shared volume. |
 | **Done** button | Finish the break and return to focus. |
 | Command line | Use `./break-control` to inspect or control the running timer. |
 
