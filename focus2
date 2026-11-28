@@ -203,6 +203,11 @@ def format_minutes(seconds: float) -> str:
     return f"{int(seconds) // 60}min"
 
 
+def should_auto_pet(now: datetime) -> bool:
+    """Keep the break cat quiet all weekend and from 17:00 on weekdays."""
+    return now.weekday() >= 5 or now.time() >= clock_time(17, 0)
+
+
 def run_playerctl(arguments: list[str]) -> subprocess.CompletedProcess[str] | None:
     """Run playerctl quietly; media control is optional to the timer."""
     if IS_DEV:
@@ -833,7 +838,7 @@ def show_break_window(
     next_focus_minutes = None
     rollover_active = waiting_for_new_day
     cat_petted = False
-    evening_auto_pet_applied = False
+    auto_pet_applied = False
     audio_was_muted: bool | None = None
     relax_player: subprocess.Popen | None = None
     active_relax_volume: int | None = None
@@ -1490,7 +1495,7 @@ def show_break_window(
 
     def update_countdown() -> None:
         nonlocal countdown_update_id, done_pressed, ends_at, next_focus_minutes, next_meow_at, rollover_active
-        nonlocal evening_auto_pet_applied
+        nonlocal auto_pet_applied
         finish_from_cli = False
         while True:
             try:
@@ -1555,9 +1560,9 @@ def show_break_window(
             countdown_update_id = window.after(200, update_countdown)
             return
 
-        if not evening_auto_pet_applied and datetime.now().time() >= clock_time(17, 0):
+        if not auto_pet_applied and should_auto_pet(datetime.now()):
             pet_cat(desired_state=True, mute_audio=relax_player is None or relax_player.poll() is not None)
-            evening_auto_pet_applied = True
+            auto_pet_applied = True
 
         seconds_left = ends_at - time.monotonic()
         remaining = max(0, int(seconds_left + 0.999))
