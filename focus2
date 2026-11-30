@@ -1356,7 +1356,7 @@ def show_break_window(
             next_meow_at = ends_at
             editor.destroy()
 
-        for index, minutes in enumerate((5, 6, 7, 8, 9, 10, 12, 13, 15, 20, 25, 30, 35, 40, 45, 50, 55, 60)):
+        for index, minutes in enumerate((5, 6, 7, 8, 9, 10, 12, 13, 15, 20, 25, 30, 35, 40, 45, 50, 60, 120)):
             tk.Button(
                 preset_grid,
                 text=str(minutes),
