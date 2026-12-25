@@ -682,7 +682,7 @@ def show_focus_window(
                 state="disabled" if datetime.now().time() >= clock_time(17, 0) else "normal",
                 font=("Sans", 10, "bold"), foreground="#d6eadb", background="#1c1d1e",
                 activeforeground="white", activebackground="#1c1d1e",
-                selectcolor="#244536", indicatoron=False, borderwidth=0,
+                selectcolor="#244536", indicatoron=True, borderwidth=0,
                 highlightthickness=0, relief="flat", offrelief="flat", overrelief="flat",
                 padx=9, pady=5,
             ).pack(anchor="w", pady=(0, 16))
@@ -1255,7 +1255,7 @@ def show_break_window(
             state="disabled" if datetime.now().time() >= clock_time(17, 0) else "normal",
             font=("Sans", 11, "bold"), foreground="#d6eadb", background="#102018",
             activeforeground="white", activebackground="#102018",
-            selectcolor="#244536", indicatoron=False, borderwidth=0,
+            selectcolor="#244536", indicatoron=True, borderwidth=0,
             highlightthickness=0, relief="flat", offrelief="flat", overrelief="flat",
             padx=9, pady=5,
         )
