@@ -677,12 +677,14 @@ def show_focus_window(
                 save_settings(settings)
 
             tk.Checkbutton(
-                content, text="Focus day today · cat reminders until 17:00",
+                content, text="Focus day today",
                 variable=focus_day_value, command=set_focus_day,
                 state="disabled" if datetime.now().time() >= clock_time(17, 0) else "normal",
                 font=("Sans", 10, "bold"), foreground="#d6eadb", background="#1c1d1e",
                 activeforeground="white", activebackground="#1c1d1e",
-                selectcolor="#244536", borderwidth=0,
+                selectcolor="#244536", indicatoron=False, borderwidth=0,
+                highlightthickness=0, relief="flat", offrelief="flat", overrelief="flat",
+                padx=9, pady=5,
             ).pack(anchor="w", pady=(0, 16))
 
         since_break_seconds = continuous_work_seconds + time.monotonic() - focus_started_at
@@ -1248,12 +1250,14 @@ def show_break_window(
                 auto_pet_applied = True
 
         focus_day_toggle = tk.Checkbutton(
-            content, text="Focus day today · cat reminders until 17:00",
+            content, text="Focus day today",
             variable=focus_day_value, command=set_focus_day,
             state="disabled" if datetime.now().time() >= clock_time(17, 0) else "normal",
             font=("Sans", 11, "bold"), foreground="#d6eadb", background="#102018",
             activeforeground="white", activebackground="#102018",
-            selectcolor="#244536", borderwidth=0,
+            selectcolor="#244536", indicatoron=False, borderwidth=0,
+            highlightthickness=0, relief="flat", offrelief="flat", overrelief="flat",
+            padx=9, pady=5,
         )
         focus_day_toggle.pack(pady=(0, 18))
 
